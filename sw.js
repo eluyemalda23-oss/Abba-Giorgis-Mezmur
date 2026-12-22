@@ -1,5 +1,5 @@
 "use strict";
-const SHELL = "mezmur-shell-v4";
+const SHELL = "mezmur-shell-v13";
 const MEDIA = "mezmur-media-v1";
 const FILES = ["./", "./index.html", "./style.css", "./songs.js", "./app.js", "./pwa.js",
   "./manifest.webmanifest", "./icons/header-art.png", "./icons/church-badge.png", "./icons/icon-192.png", "./icons/icon-512.png"];
