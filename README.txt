@@ -33,13 +33,13 @@ songs.js    hymn titles, audio paths and lyrics  <-- edit this to add hymns
 mezmur/     audio files
 
 ADDING A NEW HYMN
-1. Copy the .mp3 file into the "mezmur" folder.
+1. Copy the .m4a file into the "mezmur" folder.
 2. Open songs.js and copy one of the entries, for example:
 
     "14": {
       title: "Hymn name",
       artist: "Artist name",
-      audio: "mezmur/file name.mp3",
+      audio: "mezmur/file name.m4a",
       lyrics: [
         ["First line", "Second line"],
         ["Next verse line 1", "Next verse line 2"]
@@ -49,13 +49,19 @@ ADDING A NEW HYMN
    Each inner [ ... ] is one verse. Keep the commas between entries.
 3. Save and reload the page. The count and numbers update by themselves.
 
+ABOUT THE AUDIO FILE TYPE (.m4a)
+The original files were named .mp3 but are really AAC audio in an MP4 container (M4A).
+A computer can play that, but iPhones and Safari refuse a file whose name says .mp3 when it is
+really M4A. So the files are now named .m4a, which every browser and phone plays.
+Keep the extension matching the real type: use .m4a for M4A/AAC audio, and .mp3 only for real MP3 files.
+
 CHECK THIS: AN AUDIO FILE THAT IS NOT USED
 The hymn ጊዮርጊስ አጥቀጥከ (number 10) currently shows "No audio" because its audio path in songs.js is empty.
-The folder "mezmur" contains a file, ketketke.mp3, that no hymn uses. It is probably the audio for this hymn.
+The folder "mezmur" contains a file, ketketke.m4a, that no hymn uses. It is probably the audio for this hymn.
 Listen to it, and if it is correct, change this line in songs.js (hymn "10"):
     audio: "",
 to:
-    audio: "mezmur/ketketke.mp3",
+    audio: "mezmur/ketketke.m4a",
 Then reload the page.
 
 NOTE ABOUT FONTS
