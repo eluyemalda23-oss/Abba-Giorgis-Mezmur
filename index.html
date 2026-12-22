@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ethiopian Orthodox Tewahedo hymns. Listen, follow the Ge'ez lyrics and save your favorites.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="theme-color" content="#281a17">
 <title>መዝሙር | Ethiopian Orthodox Hymns</title>
 <script>
@@ -20,6 +22,7 @@
 <link rel="stylesheet" href="style.css">
 <script defer src="songs.js"></script>
 <script defer src="app.js"></script>
+<script defer src="pwa.js"></script>
 </head>
 <body>
 <a class="skipLink" href="#library">Skip to the hymn list</a>
@@ -53,11 +56,11 @@
 
 <header class="mast">
   <div class="brand">
-    <svg class="icon brandIcon" aria-hidden="true"><use href="#i-cross"/></svg>
+    <img class="churchBadge" src="icons/church-badge.png" alt="Menagesha Gente Tsige St. George Church Sunday School badge">
     <div><strong>መዝሙር</strong><small>Ethiopian Orthodox Hymns</small></div>
   </div>
   <div class="mastTools">
-    <span class="tag">የመዝሙር ማዕከል</span>
+    <span class="tag">የአባ ጊዮርጊስ ዘጋስጫ መዝሙሮች </span>
     <button id="helpBtn" class="iconBtn ghost" type="button" aria-label="Keyboard shortcuts"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></button>
     <button id="theme" class="iconBtn ghost" type="button" aria-label="Switch theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
   </div>
@@ -66,15 +69,15 @@
 <main id="main">
   <section class="hero">
     <div class="heroText">
-      <span class="eyebrow">የተዋሕዶ መዝሙሮች</span>
-      <h1>የመዝሙር ማዕከል</h1>
+      <span class="eyebrow">መዝሙሮች</span>
+      <h1>የአባ ጊዮርጊስ ዘጋስጫ መዝሙሮች</h1>
       <p>Explore the hymn collection, listen and follow the lyrics.</p>
       <ul class="stats" aria-label="Collection summary">
         <li><b id="statCount">0</b> hymns</li>
         <li><b id="statAudio">0</b> with audio</li>
       </ul>
     </div>
-    <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><use href="#i-seal"/></svg></div>
+    
   </section>
 
   <div class="workspace">
@@ -98,7 +101,7 @@
 
     <section class="detail card" id="detail" aria-label="Now playing">
       <span class="eyebrow dark">NOW SELECTED</span>
-      <div class="cover" aria-hidden="true"><svg class="coverSeal"><use href="#i-seal"/></svg></div>
+      <div class="cover artworkCover"><img src="icons/header-art.png" alt="Ethiopian Orthodox devotional cover artwork"></div>
       <h2 id="title"></h2>
       <p id="artist" class="artist"></p>
       <audio id="audio" preload="metadata"></audio>

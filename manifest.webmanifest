@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "መዝሙር | Ethiopian Orthodox Hymns",
+  "short_name": "Mezmur",
+  "description": "Listen to Ethiopian Orthodox hymn recordings and follow the lyrics.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#281a17",
+  "icons": [
+    {"src":"icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}

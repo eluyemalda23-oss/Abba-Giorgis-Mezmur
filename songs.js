@@ -2,7 +2,7 @@ const songs = Object.values({
     "1": {
       title: "ኮከበ ጋስጫ ",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/kokebe gascha.mp3",
+      audio: "mezmur/kokebe gascha.m4a",
       lyrics: [
         ["ኮከበ ጋስጫ ብርሃና ለኢትዮጵያ(x፪)", "ፍቁረ ማርያም ወወልዳ ጊዮርጊስ ሐዋርያ(x፪)"],
       ]
@@ -10,7 +10,7 @@ const songs = Object.values({
     "2": {
       title: "ጊዮርጊስ ቀርን",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/giorgis qrn.mp3",
+      audio: "mezmur/giorgis qrn.m4a",
       lyrics: [
         ["ጊዮርጊስ ቀርን እንተ ትሰብክ ግዕዛነ(x፪)", "ቃለ ተግሳጽከ ያጠብብ አብዳነ ወሕገ አፉከ ይሴብሕ ጻድቃነ(x፪)"]
       ]
@@ -18,7 +18,7 @@ const songs = Object.values({
     "3": {
       title: "ሱራፌልሃ",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/surfelha.mp3",
+      audio: "mezmur/surfelha.m4a",
       lyrics: [
         ["ሱራፌልሃ ትመስል ወአኮ(x፪) ብእሴ(x፪)", "ጊዮርጊስ ነቅዓ ቅዳሴ(፬)"]
       ]
@@ -26,7 +26,7 @@ const songs = Object.values({
     "4": {
       title: "አፍቅረኒ",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/Afkreni aba.mp3",
+      audio: "mezmur/Afkreni aba.m4a",
       lyrics: [
         ["አፍቅረኒ አባ ወባርከኒ ባርኮ(x፪)", "እስመ ኵሉ ያጠብብ ለዘተዓረኮ ወያደሉ ለዘተልዕኮ(x፪)"]
       ]
@@ -34,7 +34,7 @@ const songs = Object.values({
     "5": {
       title: "ጊዮርጊስ መሰንቆ",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/giorgis ftw.mp3",
+      audio: "mezmur/giorgis ftw.m4a",
       lyrics: [
         ["ጊዮርጊስ ፍትው ለቤተ ክርስቲያን መሰንቆ(x፪)", "ለድምፀ በዓልከ እንዘ ይጸንሖ ተዐውቆ(፬)"]
       ]
@@ -42,7 +42,7 @@ const songs = Object.values({
     "6": {
       title: "ኦ አባ",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/o aba.mp3",
+      audio: "mezmur/o aba.m4a",
       lyrics: [
         ["ኦ አባ ብፁዕ አንተ ወሠናይ ለከ(x፪)", "ወዓዲ ብፁዓን ኵሎሙ እለ ሥርግዋን በፍቅርከ(x፪)"]
       ]
@@ -50,7 +50,7 @@ const songs = Object.values({
     "7": {
       title: "ፈለገ ግዮን ",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/wekulu.mp3",
+      audio: "mezmur/wekulu.m4a",
       lyrics: [
         ["ወኵሎ ምድረ ኢትዮጵያ ዘየዐውድ ፈለገ ግዮን(x፪)", "ጊዮርጊስ አውታረ አርጋኖን(፬)"]
       ]
@@ -58,7 +58,7 @@ const songs = Object.values({
     "8": {
       title: "አርጋኖነ ድንግል",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/arganone dngl.mp3",
+      audio: "mezmur/arganone dngl.m4a",
       lyrics: [
         ["ጊዮርጊስ አርጋኖነ ድንግል ብርሃን(x፪)", "በፍሥሓ ትብለከ ቤተክርስቲያን እንዚራ ከናፍርየ ወይን(x፪)"]
       ]
@@ -66,7 +66,7 @@ const songs = Object.values({
     "9": {
       title: "ኮከበ ሰግላ",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/kokebe segla.mp3",
+      audio: "mezmur/kokebe segla.m4a",
       lyrics: [
         ["ጊዮርጊስ ኮከበ ሰግላ ብርሃነ ኢትዮጵያ ዘታስደለድላ(x፪)", "ዘመራሕከነ ኀበ ቤተልሔም ዘይሁዳ ሰብአ ኢትዮጵያ ከመ ናብጽሕ ጋዳ(x፪)"]
       ]
@@ -82,7 +82,7 @@ const songs = Object.values({
     "11": {
       title: "ጸሐፌ ትዕዛዝ",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/tsehfe tzaz.mp3",
+      audio: "mezmur/tsehfe tzaz.m4a",
       lyrics: [
         ["ጸሐፌ ትዕዛዝ ጊዮርጊስ እንዘ ታስተፋጥን አእዳዊከ ክልኤተ(x፪)", "ፍቁረ ማርያም ድንግል ወብፁዕ አንተ(x፪)"]
       ]
@@ -90,7 +90,7 @@ const songs = Object.values({
     "12": {
       title: "ሶበ ትዘብጥ",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/sobe zebt.mp3",
+      audio: "mezmur/sobe zebt.m4a",
       lyrics: [
         ["ሶበ ትዘብጥ በዜማ አርጋኖነ ስብሐት መዝሙራ(x፪)", "ማርያም ትትፌሳሕ ወይትሐሰይ በኵራ(x፪)"]
       ]
@@ -98,7 +98,7 @@ const songs = Object.values({
     "13": {
       title: "ያሬድ ወጠነ",
       artist: "ልሳነ ሱራፊ",
-      audio: "mezmur/yared wetene.mp3",
+      audio: "mezmur/yared wetene.m4a",
       lyrics: [
         ["ያሬድ ወጠነ ማሕሌተ ሰናይ ዘምሮ(x፪)", "ጊዮርጊስሃ ተለወ በአንክሮ(፬)"]
       ]
