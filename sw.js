@@ -1,5 +1,5 @@
 "use strict";
-const SHELL = "mezmur-shell-v46";
+const SHELL = "mezmur-shell-v47";
 const MEDIA = "mezmur-media-v1";
 const FILES = [
   "./index.html",
@@ -18,7 +18,6 @@ const FILES = [
   "./photos/george-art-3.png",
   "./photos/george-art-4.png"
 ];
-FILES.push(...[1,2,3,4].map(n => "./photos/george-art-" + n + ".png"));
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(SHELL).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
 });
