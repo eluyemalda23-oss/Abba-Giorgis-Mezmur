@@ -1,5 +1,5 @@
 "use strict";
-const SHELL = "mezmur-shell-v47";
+const SHELL = "mezmur-shell-v48";
 const MEDIA = "mezmur-media-v1";
 const FILES = [
   "./index.html",

@@ -282,5 +282,4 @@ const songSections = [
     "title": "አጫጭር መዝሙሮች",
     "intro": ""
   }
- 
 ];

@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "መዝሙር | Ethiopian Orthodox Hymns",
-  "short_name": "Mezmur",
+  "name": "የአባ ጊዮርጊስ መዝሙሮች | Ethiopian Orthodox Hymns",
+  "short_name": "የአባ ጊዮርጊስ መዝሙሮች",
   "description": "Listen to Ethiopian Orthodox hymn recordings and follow the lyrics.",
   "start_url": "./index.html",
   "scope": "./",
