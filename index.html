@@ -21,6 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;600;700&family=Noto+Serif+Ethiopic:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script defer src="songs.js"></script>
+<script defer src="photos.js"></script>
 <script defer src="app.js"></script>
 <script defer src="pwa.js"></script>
 </head>
@@ -57,10 +58,10 @@
 <header class="mast">
   <div class="brand">
     <img class="churchBadge" src="icons/church-badge.png" alt="Menagesha Gente Tsige St. George Church Sunday School badge">
-    <div><strong>መዝሙር</strong><small>Ethiopian Orthodox Hymns</small></div>
+    <div><strong>መዝሙር</strong><small>ለመ/ገ/ፅ/ቅ/ጊዮርጊስ ሰንበት ት/ቤት ተማሪዎች </small></div>
   </div>
   <div class="mastTools">
-    <span class="tag">የአባ ጊዮርጊስ ዘጋስጫ መዝሙሮች </span>
+    <span class="tag">የመዝሙር</span>
     <button id="helpBtn" class="iconBtn ghost" type="button" aria-label="Keyboard shortcuts"><svg class="icon" aria-hidden="true"><use href="#i-keyboard"/></svg></button>
     <button id="theme" class="iconBtn ghost" type="button" aria-label="Switch theme"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg></button>
   </div>
@@ -69,10 +70,9 @@
 <main id="main">
   <section class="hero">
     <div class="heroText">
-      <span class="eyebrow">መዝሙሮች</span>
-      <h1>የአባ ጊዮርጊስ ዘጋስጫ መዝሙሮች</h1>
-      <p>ለመ/ገ/ጽ/ቅ/ጊዮርጊስ ለአባ ጊዮርጊስ ዘጋሥጫ ሕብረት የተዘጋጀ 🙏::</p>
-      <p>መዝሙሮችን አንድ ጊዜ በኢንተርኔት ያውርዱ። ከዚያ ያለ ኢንተርኔት በማንኛውም ጊዜ ያዳምጡ።</p>
+      <span class="eyebrow">መዝሙሮች ስብስብ</span>
+      <h1> ዜማዎች እና መዝሙሮች</h1>
+      <p>Explore the hymn collection, listen and follow the lyrics.</p>
       <ul class="stats" aria-label="Collection summary">
         <li><b id="statCount">0</b> hymns</li>
         <li><b id="statAudio">0</b> with audio</li>
@@ -81,7 +81,11 @@
     
   </section>
 
-  <div class="workspace">
+        <label class="sectionPicker" for="sectionSelect">
+        <span>የበአላት ማውጫ</span>
+        <select id="sectionSelect"><option value="">ሁሉም በአላት</option></select>
+      </label>
+      <div class="workspace">
     <section class="library card" id="library" aria-labelledby="libTitle">
       <div class="sectionHead">
         <div><span class="eyebrow dark">COLLECTION</span><h2 id="libTitle">መዝሙሮች</h2></div>
@@ -96,13 +100,13 @@
         <button id="all" class="selected" type="button" aria-pressed="true">All hymns</button>
         <button id="fav" type="button" aria-pressed="false">Favorites <span id="favCount" class="badge">0</span></button>
       </div>
-      <div id="list" class="list" role="list"></div>
+<div id="list" class="list" role="list"></div>
       <div id="empty" class="empty" hidden><p id="emptyText">No hymns found.</p></div>
     </section>
 
     <section class="detail card" id="detail" aria-label="Now playing">
       <span class="eyebrow dark">NOW SELECTED</span>
-      <div class="cover artworkCover"><img src="icons/header-art.png" alt="Ethiopian Orthodox devotional cover artwork"></div>
+      <div class="cover artworkCover" hidden><img id="songCover" alt="የበአሉ ምስል"></div><div id="photoGallery" class="photoGallery"></div>
       <h2 id="title"></h2>
       <p id="artist" class="artist"></p>
       <audio id="audio" preload="metadata"></audio>

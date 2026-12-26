@@ -41,12 +41,14 @@
     return {
       index: i,
       number: i + 1,
-      id: title || "hymn-" + (i + 1),
+      id: String(s.id || title || "hymn-" + (i + 1)),
+      section: s.section,
+      page: s.page,
       title,
       artist,
       audio: s.audio ? String(s.audio).trim() : "",
       lyrics,
-      search: [title, artist, ...lyrics.flat()].join(" ").toLocaleLowerCase()
+      search: [title, artist, (songSections.find(g => g.id === s.section) || {}).title || "", ...lyrics.flat()].join(" ").toLocaleLowerCase()
     };
   });
   const byId = new Map(library.map(s => [s.id, s]));
@@ -66,7 +68,9 @@
   const savedRate = store.get("mezmur-rate", 1);
   const state = {
     current: 0,
+    detailExpanded: true,
     filter: "all",
+    section: "",
     query: "",
     favorites: loadFavorites(),
     shuffle: store.get("mezmur-shuffle", false) === true,
@@ -188,6 +192,8 @@
     return song.lyrics.flat().find(line => line.toLocaleLowerCase().includes(q)) || null;
   }
 
+
+
   function buildRow(song, q) {
     const row = document.createElement("div");
     row.className = "row" + (song.index === state.current ? " active" : "");
@@ -197,6 +203,8 @@
     const choose = document.createElement("button");
     choose.type = "button";
     choose.className = "choose";
+    choose.setAttribute("aria-controls", "detail");
+    choose.setAttribute("aria-expanded", String(song.index === state.current && state.detailExpanded));
     if (song.index === state.current) choose.setAttribute("aria-current", "true");
 
     const badge = document.createElement("span");
@@ -219,7 +227,7 @@
     sub.className = "sub";
     const line = snippet(song, q);
     if (line) sub.append("“", highlight(line, q), "”");
-    else sub.append(highlight(song.artist, q));
+    else sub.append(highlight((songSections.find(g => g.id === song.section) || {}).title || song.artist, q));
     if (!song.audio) {
       const tag = document.createElement("span");
       tag.className = "noaudio";
@@ -228,7 +236,16 @@
     }
     info.append(name, sub);
     choose.append(badge, info);
-    choose.addEventListener("click", () => selectSong(song.index, { autoplay: true }));
+    choose.addEventListener("click", () => {
+      if (song.index === state.current) {
+        state.detailExpanded = !state.detailExpanded;
+        renderList();
+        const activeChoose = $("list").querySelector(".row.active .choose");
+        if (activeChoose) activeChoose.focus({ preventScroll: true });
+      } else {
+        selectSong(song.index, { autoplay: true });
+      }
+    });
 
     const saved = state.favorites.has(song.id);
     const heart = document.createElement("button");
@@ -240,16 +257,63 @@
     heart.addEventListener("click", () => toggleFavorite(song, { refocus: true }));
 
     row.append(choose, heart);
-    return row;
+    const entry = document.createElement("div");
+    entry.className = "hymnEntry";
+    entry.append(row);
+    if (song.index === state.current && state.detailExpanded) {
+      const panel = $("detail");
+      if (panel) {
+        panel.hidden = false;
+        entry.append(panel);
+      }
+    }
+    return entry;
   }
 
   function renderList({ focusId = null } = {}) {
     const q = state.query;
     const list = $("list");
+    const panel = $("detail");
+    if (panel) {
+      // Keep the single, fully functional player alive while rebuilding the list.
+      document.querySelector(".workspace").append(panel);
+      panel.hidden = true;
+    }
     list.replaceChildren();
     const rows = library.filter(s =>
-      (state.filter === "all" || state.favorites.has(s.id)) && (!q || s.search.includes(q)));
-    rows.forEach(song => list.append(buildRow(song, q)));
+      (state.filter === "all" || state.favorites.has(s.id)) && (state.section === "" || String(s.section) === state.section) && (!q || s.search.includes(q)));
+    const groups = new Map();
+    rows.forEach(song => {
+      if (!groups.has(song.section)) groups.set(song.section, []);
+      groups.get(song.section).push(song);
+    });
+    for (const [id, songsInSection] of groups) {
+      const section = songSections.find(g => g.id === id);
+      const group = document.createElement("details");
+      group.className = "sectionGroup";
+      const summary = document.createElement("summary");
+      summary.textContent = (section ? section.title : "መዝሙሮች") + " · " + songsInSection.length;
+      group.append(summary);
+      const content = document.createElement("div");
+      content.className = "sectionSongs";
+      group.append(content);
+      let mounted = false;
+      const mount = () => {
+        if (mounted) return;
+        mounted = true;
+        if (section && section.intro) {
+          const intro = document.createElement("p");
+          intro.className = "sectionIntro";
+          intro.textContent = section.intro;
+          content.append(intro);
+        }
+        songsInSection.forEach(song => content.append(buildRow(song, q)));
+      };
+      group.addEventListener("toggle", () => { if (group.open) mount(); });
+      group.open = !!q || state.section !== "" || songsInSection.some(song => song.index === state.current);
+      if (group.open) mount();
+      list.append(group);
+    }
 
     const filtered = q || state.filter !== "all";
     $("count").textContent = filtered
@@ -267,7 +331,7 @@
     list.classList.toggle("is-playing", !audio.paused);
 
     if (focusId) {
-      const row = [...list.children].find(r => r.dataset.id === focusId);
+      const row = [...list.querySelectorAll(".row")].find(r => r.dataset.id === focusId);
       const target = row ? row.querySelector(".heart") : $("fav");
       if (target) target.focus();
     }
@@ -338,6 +402,18 @@
     });
   }
 
+  function renderPhoto(song) {
+    const gallery = $("photoGallery"), cover = $("songCover");
+    gallery.replaceChildren();
+    const photos = [...(photoSections[song.section] || [])]
+      .sort((a,b) => Math.abs(a.page - (song.page || 44)) - Math.abs(b.page - (song.page || 44)));
+    const sectionSongs = library.filter(s => s.section === song.section);
+    const position = sectionSongs.findIndex(s => s.index === song.index);
+    const photo = photos.length ? photos[Math.max(0, position) % photos.length] : null;
+    cover.src = photo ? photo.src : "icons/header-art.png";
+    cover.alt = "የመዝሙሩ ምስል";
+    cover.closest(".artworkCover").hidden = false;
+  }
   function selectSong(index, { autoplay = false, startAt = 0, push = true, initial = false } = {}) {
     const song = library[index];
     if (!song) return;
@@ -346,9 +422,11 @@
       if (state.history.length > 100) state.history.shift();
     }
     state.current = index;
+    state.detailExpanded = true;
     shuffleBag = shuffleBag.filter(s => s !== song);
     audio.pause();
 
+    renderPhoto(song);
     $("title").textContent = song.title;
     $("artist").textContent = song.artist;
     $("miniTitle").textContent = song.title;
@@ -617,6 +695,21 @@
     $("clear").hidden = !$("search").value;
     renderList();
   }
+  for (const section of songSections) {
+    const option = document.createElement("option");
+    option.value = String(section.id); option.textContent = section.title;
+    $("sectionSelect").append(option);
+  }
+  $("sectionSelect").addEventListener("change", () => {
+    state.section = $("sectionSelect").value;
+    $("search").value = ""; state.query = "";
+    if (state.section !== "") {
+      filterFavorites(false);
+      const first = library.find(song => String(song.section) === state.section);
+      if (first) selectSong(first.index);
+      else renderList();
+    } else renderList();
+  });
   $("search").addEventListener("input", onSearch);
   $("search").addEventListener("keydown", e => {
     if (e.key === "Escape" && $("search").value) { e.preventDefault(); $("search").value = ""; onSearch(); }
